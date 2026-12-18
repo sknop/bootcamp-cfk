@@ -6,7 +6,7 @@ sudo apt install -y docker.io
 sudo usermod -G docker ubuntu
 
 # Install kind
-curl -Lo ./kind https://kind.sigs.k8s.io/dl/v0.31.0/kind-linux-amd64
+curl -Lo ./kind https://kind.sigs.k8s.io/dl/v0.33.0/kind-linux-amd64
 chmod +x kind && sudo mv kind /usr/local/bin
 
 # Install helm
@@ -20,10 +20,10 @@ sudo git clone https://github.com/ahmetb/kubectx /usr/local/kubectx
 sudo ln -s /usr/local/kubectx/kubectx /usr/local/bin/kubectx
 sudo ln -s /usr/local/kubectx/kubens /usr/local/bin/kubens
 
-wget https://github.com/derailed/k9s/releases/download/v0.50.18/k9s_linux_amd64.apk
-tar xvf k9s_linux_amd64.apk
-sudo cp usr/bin/k9s /usr/local/bin
-rm -r usr
+ARCH=$(dpkg --print-architecture)
+curl -LO "https://github.com/derailed/k9s/releases/latest/download/k9s_linux_${ARCH}.deb"
+sudo apt install "./k9s_linux_${ARCH}.deb"
+rm -f "./k9s_linux_${ARCH}.deb"
 
 # For development, allows us to reroute DNS entries for local services
 sudo apt install dnsmasq
